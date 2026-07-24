@@ -111,7 +111,7 @@ keys) lands in the graph as data.
   in the ci repo — covering the manifest *envelope*. The entry-level shapes
   are shared: a manifest entry, a palette card, and a menu item are all the
   same `ui:Component` (or `ui:Link` — a URL entry with nothing to load)
-  shape, which lives in sol-components ≥2.7.0 `shapes/menu.shacl`. Validators
+  shape, which lives in sol-components ≥2.7.0 `shapes/ui.shacl`. Validators
   load both files into one shapes graph; an object-form entry opts into
   entry-level validation by carrying `"@type": "ui:Component"` or
   `"ui:Link"` (compact IRIs the shared context already resolves). So menus,

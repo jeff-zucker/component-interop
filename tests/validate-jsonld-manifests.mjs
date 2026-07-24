@@ -14,7 +14,7 @@
 //
 // The shapes graph is COMPOSED: manifest.shacl.ttl carries only the manifest
 // envelope; the shared item shapes (ui:Component / ui:Link) live in
-// sol-components' shapes/menu.shacl and are loaded from the sibling checkout
+// sol-components' shapes/ui.shacl and are loaded from the sibling checkout
 // or node_modules when available (warn + envelope-only otherwise). An entry
 // opts into item-level validation by carrying an explicit "@type":
 // "ui:Component" or "ui:Link" — compact IRIs the existing context resolves;
@@ -48,19 +48,19 @@ const SEE_ALSO = 'http://www.w3.org/2000/01/rdf-schema#seeAlso';
 const shapesStore = new Store(
   new Parser().parse(readFileSync(resolve(root, 'shapes/manifest.shacl.ttl'), 'utf8')));
 
-// Compose the shared item shapes (menu.shacl has only local #fragments, so
+// Compose the shared item shapes (ui.shacl has only local #fragments, so
 // any absolute baseIRI serves).
 const MENU_SHACL_CANDIDATES = [
-  resolve(root, '../sol-components/shapes/menu.shacl'),
-  resolve(root, 'node_modules/sol-components/shapes/menu.shacl'),
+  resolve(root, '../sol-components/shapes/ui.shacl'),
+  resolve(root, 'node_modules/sol-components/shapes/ui.shacl'),
 ];
 const menuShaclPath = MENU_SHACL_CANDIDATES.find(existsSync);
 if (menuShaclPath) {
   shapesStore.addQuads(new Parser({
-    baseIRI: 'https://jeff-zucker.github.io/component-interop/shapes/menu.shacl',
+    baseIRI: 'https://jeff-zucker.github.io/component-interop/shapes/ui.shacl',
   }).parse(readFileSync(menuShaclPath, 'utf8')));
 } else {
-  console.warn('warn: sol-components shapes/menu.shacl not found — '
+  console.warn('warn: sol-components shapes/ui.shacl not found — '
     + 'validating against the manifest envelope only');
 }
 const shaclValidator = new SHACLValidator(shapesStore);
@@ -209,7 +209,7 @@ async function runProofs() {
     check('typed ui:Link without schema:url/contents FAILS the composed shapes',
       report.conforms === false);
   } else {
-    console.log('  (skipped negative link proof — menu.shacl not composed)');
+    console.log('  (skipped negative link proof — ui.shacl not composed)');
   }
 }
 
